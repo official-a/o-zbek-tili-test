@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'zbek Tili Testi - 150 Savol</title>
+    <style>
+        /* CSS-стили из вашего оригинального файла */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            /* Градиент из вашего файла */
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d); 
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 5px solid #fdbb2d; /* Цвет из вашего файла */
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background-color: #34495e;
+            color: white;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .stats div {
+            text-align: center;
+        }
+        
+        .stats span {
+            font-weight: bold;
+            color: #fdbb2d;
+        }
+        
+        .quiz-container {
+            padding: 25px;
+        }
+        
+        .question {
+            background-color: #f8f9fa;
+            border-left: 5px solid #3498db; /* Цвет из вашего файла */
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .question-number::before {
+            content: "•";
+            color: #3498db; /* Цвет из вашего файла */
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+        
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .option {
+            padding: 15px;
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            text-align: left;
+        }
+        
+        .option:hover {
+            border-color: #3498db;
+            background-color: #f0f8ff;
+        }
+        
+        .option.selected {
+            border-color: #3498db;
+            background-color: #e1f0fa;
+        }
+        
+        .option.correct {
+            border-color: #2ecc71;
+            background-color: #e8f8ef;
+            font-weight: bold;
+        }
+        
+        .option.incorrect {
+            border-color: #e74c3c;
+            background-color: #fdedec;
+            font-weight: bold;
+        }
+
+        .explanation {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            display: none;
+        }
+        
+        .explanation-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        #prev-btn {
+            background-color: #95a5a6;
+            color: white;
+        }
+        
+        #prev-btn:hover:not(:disabled) {
+            background-color: #7f8c8d;
+        }
+        
+        #next-btn {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        #next-btn:hover:not(:disabled) {
+            background-color: #2980b9;
+        }
+        
+        #submit-btn {
+            background-color: #2ecc71;
+            color: white;
+            display: none;
+        }
+        
+        #submit-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        #new-test-btn {
+            background-color: #9b59b6;
+            color: white;
+        }
+        
+        #new-test-btn:hover {
+            background-color: #8e44ad;
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .result-container {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        
+        .result-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #3498db;
+            margin: 20px 0;
+        }
+        
+        .grade {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #2ecc71, #3498db);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: #2c3e50;
+        }
+        
+        .test-mode {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .mode-btn {
+            margin: 0 5px;
+            padding: 10px 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .mode-btn.active {
+            background-color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>O'zbek Tili Testi</h1>
+            <p class="subtitle">150, 50 yoki 25 savol rejimi</p>
+        </header>
+        
+        <div class="test-mode">
+            <button id="full-test-btn" class="mode-btn active">To'liq Test (150 savol)</button>
+            <button id="half-test-btn" class="mode-btn">O'rtacha Test (50 savol)</button>
+            <button id="short-test-btn" class="mode-btn">Qisqa Test (25 savol)</button>
+        </div>
+        
+        <div class="stats">
+            <div>Savol: <span id="current-question">1</span> / <span id="total-questions">150</span></div>
+            <div>To'g'ri javoblar: <span id="correct-answers">0</span></div>
+            <div>Noto'g'ri javoblar: <span id="incorrect-answers">0</span></div>
+            <div>Javob berilmagan: <span id="unanswered">150</span></div>
+        </div>
+        
+        <div class="quiz-container" id="quiz-container">
+            <div class="loading" id="loading">
+                Test yuklanmoqda...
+            </div>
+            </div>
+        
+        <div class="result-container" id="result-container">
+            <h2 class="result-title">Test Natijalari</h2>
+            <div class="score" id="final-score">0/150</div>
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar"></div>
+            </div>
+            <div class="grade" id="grade"></div>
+            <button id="new-test-btn">Yangi Test Boshlash</button>
+        </div>
+    </div>
+
+    <script>
+        // Элементы DOM
+        const quizContainer = document.getElementById('quiz-container');
+        const resultContainer = document.getElementById('result-container');
+        const loadingElement = document.getElementById('loading');
+        const currentQuestionElement = document.getElementById('current-question');
+        const totalQuestionsElement = document.getElementById('total-questions');
+        const correctAnswersElement = document.getElementById('correct-answers');
+        const incorrectAnswersElement = document.getElementById('incorrect-answers');
+        const unansweredElement = document.getElementById('unanswered');
+        const finalScoreElement = document.getElementById('final-score');
+        const progressBarElement = document.getElementById('progress-bar');
+        const gradeElement = document.getElementById('grade');
+        const newTestBtn = document.getElementById('new-test-btn');
+        const fullTestBtn = document.getElementById('full-test-btn');
+        const halfTestBtn = document.getElementById('half-test-btn');
+        const shortTestBtn = document.getElementById('short-test-btn');
+
+        // Глобальные переменные
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let selectedQuestions = [];
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let testMode = 'full'; 
+
+        
+        // =================================================================================
+        //                 !!! ИЗВЛЕЧЕННЫЙ МАССИВ ВАШИХ 150 ВОПРОСОВ !!!
+        // =================================================================================
+        const allQuestions = [
+            // 1-10
+            {
+                id: 1,
+                text: "Tаdbirkоrlik -- kеng mа'nо ... shахsiy vа ijtimоiy mаnfааt ... qоndirish... аsоslаngаn аqliy vа jismоniy fаоliyat... bildirаdi. Nuqtalar o'rnini kelishiklar bilan to'ldiring?",
+                options: ["A) dа, ni, gа, ni", "B) ni, gа, ni, ni", "C) dа, ni, ni, ni", "D) dа, gа, ni, ni"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) dа, ni, gа, ni. 'Keng ma'noda' - dа kelishigi, 'manfaat qondirish' - ni kelishigi, 'asoslangan' - gа kelishigi, 'bildiradi' - ni kelishigi."
+            },
+            {
+                id: 2,
+                text: "To'gʻrilik - odamlar bilan odob-axloq asosiga qurilgan munosabat..., xushfe'llik..., har qanday vaziyat... o'zi... tuta bilish... anglatadi. Nuqtalar o'rnini kelishiklar bilan to'ldiring?",
+                options: ["A) dа, dа, dа, ni, ni", "B) gа, gа, dа, ni, ni", "C) dа, dа, gа, ni, ni", "D) ni, gа, dа, ni, ni"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) gа, gа, dа, ni, ni. 'Munosabatga', 'xushfe'llikga', 'vaziyatda', 'o'zini', 'tuta bilishni'."
+            },
+            {
+                id: 3,
+                text: "Yaylov bahodirlari -- choʻponlar, bahor elchilari -- qaldirgʻochlar. Bular - ...",
+                options: ["A) metafora", "B) metonimiya", "C) epitet", "D) qiyos"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) metafora. Metafora - bir narsani boshqa narsaga o'xshatish asosida qurilgan badiiy obraz."
+            },
+            {
+                id: 4,
+                text: "Juft sо'zlar berilgan qatorni toping?",
+                options: ["A) ota-ona, qiz-gʻilof, olma-uzum", "B) qizil-yashil, katta-kichik, olma-nok", "C) ota-ona, qiz-gʻilof, katta-kichik", "D) olma-nok, qizil-yashil, ota-ona"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) ota-ona, qiz-gʻilof, katta-kichik. Juft so'zlar - ma'nosi bir-biriga bog'liq bo'lgan so'zlar."
+            },
+            {
+                id: 5,
+                text: "Fаrgʻona - yashil vodiy, qanotli do'stlar - qushlar. Bular - ...",
+                options: ["A) metafora", "B) metonimiya", "C) epitet", "D) qiyos"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) metafora. Farg'ona 'yashil vodiy', qushlar 'qanotli do'stlar' deb atalgan."
+            },
+            {
+                id: 6,
+                text: "Ma'muriyat talabalar uchun hamma sharoitni yaratyapti. Ko'makchini toping?",
+                options: ["A) ma'muriyat", "B) talabalar", "C) uchun", "D) yaratyapti"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) uchun. 'Uchun' so'zi bu gapda ko'makchi vazifasida ishlatilgan."
+            },
+            {
+                id: 7,
+                text: "Kuchli his-hayajonni ifodalagan gaplardan soʻng qanday tinish belgi qo'yiladi?",
+                options: ["A) nuqta (.)", "B) savol belgisi (?)", "C) undov belgisi (!)", "D) vergul (,)"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) undov belgisi (!). Kuchli his-hayajon ifodalovchi gaplardan so'ng undov belgisi qo'yiladi."
+            },
+            {
+                id: 8,
+                text: "Tinish belgilarini o'rganuvchi tilshunoslik bo'limi ... deyiladi.",
+                options: ["A) fonetika", "B) orfografiya", "C) punktuatsiya", "D) morfologiya"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) punktuatsiya. Punktuatsiya - tinish belgilarini o'rganuvchi tilshunoslik bo'limi."
+            },
+            {
+                id: 9,
+                text: "Quyidagilardan ma'lum so'roqqa javob bo'lmaydigan, atash ma'nosiga ega bo'lmagan so'zni toping?",
+                options: ["A) kim", "B) nima", "C) qayerda", "D) va"],
+                correct: 3,
+                explanation: "To'g'ri javob: D) va. 'Va' so'zi bog'lovchi vazifasida ishlatiladi."
+            },
+            {
+                id: 10,
+                text: "Lotin yozuviga asoslangan yangi o'zbek yozuviga o'tish to'gʻrisida qonun qachon qabul qilindi?",
+                options: ["A) 1993 yil", "B) 1995 yil", "C) 2000 yil", "D) 2005 yil"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) 1993 yil. Lotin yozuviga asoslangan o'zbek alifbosi 1993 yilda qabul qilindi."
+            },
+
+            // 11-20
+            {
+                id: 11,
+                text: "Yangi o'zbek (lotin) yozuvining imlo qoidalari ... tasdiqlangan.",
+                options: ["A) 1995 yil", "B) 2000 yil", "C) 2005 yil", "D) 2010 yil"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) 1995 yil. Yangi o'zbek alifbosining imlo qoidalari 1995 yilda tasdiqlangan."
+            },
+            {
+                id: 12,
+                text: "Qaysi qatordagi so'zlarga -i (egalik) qo'shimchasi qo'shilsa k undoshi g ga, q undoshi gʻ ga aylanadi?",
+                options: ["A) koʻk, yoq", "B) qoʻl, quloq", "C) kitob, qalam", "D) qish, qishloq"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) koʻk, yoq. 'Ko'k'→'ko'gi' (k→g), 'yoq'→'yoʻgʻi' (q→gʻ)."
+            },
+            {
+                id: 13,
+                text: "Umumturkiy so'zlarning asosiy belgilari to'gʻri berilgan qatorni toping.",
+                options: ["A) qadimgiylik, o'zgaruvchanlik, ko'plab ma'nolilik", "B) qadimgiylik, barqarorlik, asosiy lug'at tarkibiga mansublik", "C) qadimgiylik, o'zgaruvchanlik, asosiy lug'at tarkibiga mansublik", "D) qadimgiylik, barqarorlik, ko'plab ma'nolilik"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) qadimgiylik, barqarorlik, asosiy lug'at tarkibiga mansublik."
+            },
+            {
+                id: 14,
+                text: "Ayirish va yumshatish belgilari ishlatilmaydi",
+                options: ["A) so'z oxirida", "B) so'z boshida", "C) so'z o'rtasida", "D) undoshdan keyin"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) so'z boshida. Ayirish (ʼ) va yumshatish (') belgilari so'z boshida ishlatilmaydi."
+            },
+            {
+                id: 15,
+                text: "Umumturkiy so'zlarga to'gʻri kelmaydigan javobni aniqlang.",
+                options: ["A) ota, ona, aka, uka", "B) qo'l, oyoq, koʻz, quloq", "C) kitob, daftar, kompyuter, telefon", "D) kun, oy, yil, tong, kecha"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) kitob, daftar, kompyuter, telefon. Bu so'zlar o'zlashma so'zlar."
+            },
+            {
+                id: 16,
+                text: "O'zbek tiliga boshqa tillardan kirib kelgan so'zlar qanday so'zlar deb yuritiladi.",
+                options: ["A) o'zlashma so'zlar", "B) qardosh so'zlar", "C) yangi so'zlar", "D) qo'shma so'zlar"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) o'zlashma so'zlar."
+            },
+            {
+                id: 17,
+                text: "Adabiy tilning ijtimoiy hayotning ma'lum sohasi doirasida qoʻllaniladigan koʻrinishi ... deyiladi.",
+                options: ["A) uslub", "B) sheva", "C) jargon", "D) lahja"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) uslub."
+            },
+            {
+                id: 18,
+                text: "O'zbek tilida nechta nutq uslubi bor?",
+                options: ["A) 3", "B) 4", "C) 5", "D) 6"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) 5. Badiiy, ilmiy, rasmiy, publitsistik va so'zlashuv uslublari."
+            },
+            {
+                id: 19,
+                text: "O'quvchida estetik zavq uygʻotadigan uslub qaysi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) rasmiy uslub", "D) publitsistik uslub"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) badiiy uslub."
+            },
+            {
+                id: 20,
+                text: "Bu uslub orqali roʻyobga chiqqan nutq ma'lum voqea-hodisa haqida axborot berishdan tashqari, oʻquvchiga ta'sir qilish vazifasini ham bajaradi. Bu yerda qaysi uslub haqida gap ketmoqda?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) publitsistik uslub", "D) rasmiy uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) publitsistik uslub."
+            },
+
+            // 21-30
+            {
+                id: 21,
+                text: "Obrazlilik, tasviriy ifoda vositalariga boylik qaysi uslubga xos?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) publitsistik uslub", "D) rasmiy uslub"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) badiiy uslub."
+            },
+            {
+                id: 22,
+                text: "Qaysi uslub inson amaliy hayotining barcha tomonlarini qamrab oladi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) publitsistik uslub", "D) rasmiy uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) publitsistik uslub."
+            },
+            {
+                id: 23,
+                text: "Qaysi qatorda badiiy uslubga xos so'zlar qo'llanilgan?",
+                options: ["A) qonun, qaror, farmon", "B) nurli, go'zal, muhabbat", "C) teorema, formula, hipoteza", "D) ariza, bayonnoma, shartnoma"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) nurli, go'zal, muhabbat."
+            },
+            {
+                id: 24,
+                text: "So'zlashuv uslubiga xos xususiyatlar berilgan javobni toping.",
+                options: ["A) qat'iy tartib, aniq ifoda", "B) erkinlik, qisqalik, imo-ishoralar", "C) obrazlilik, badiiylik", "D) dalillilik, izchillik"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) erkinlik, qisqalik, imo-ishoralar."
+            },
+            {
+                id: 25,
+                text: "Ilmiy uslubga xos xususiyatlar berilgan javobni toping.",
+                options: ["A) aniq terminlar, dalillilik, mantiqiylik", "B) obrazlilik, badiiylik, hissiyot", "C) erkinlik, qisqalik, imo-ishoralar", "D) qat'iy tartib, rasmiylik, standart ifodalar"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) aniq terminlar, dalillilik, mantiqiylik."
+            },
+            {
+                id: 26,
+                text: "Rasmiy uslubga xos xususiyatlar berilgan javobni toping.",
+                options: ["A) aniq terminlar, dalillilik, mantiqiylik", "B) obrazlilik, badiiylik, hissiyot", "C) erkinlik, qisqalik, imo-ishoralar", "D) qat'iy tartib, rasmiylik, standart ifodalar"],
+                correct: 3,
+                explanation: "To'g'ri javob: D) qat'iy tartib, rasmiylik, standart ifodalar."
+            },
+            {
+                id: 27,
+                text: "Ommabop uslubga xos xususiyatlar berilgan javobni toping.",
+                options: ["A) aniq terminlar, dalillilik, mantiqiylik", "B) obrazlilik, badiiylik, hissiyot", "C) tushunarillik, qisqalik, oddylik", "D) qat'iy tartib, rasmiylik, standart ifodalar"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) tushunarillik, qisqalik, oddylik."
+            },
+            {
+                id: 28,
+                text: "Badiiy uslubga xos xususiyatlar berilgan javobni toping.",
+                options: ["A) aniq terminlar, dalillilik, mantiqiylik", "B) obrazlilik, badiiylik, hissiyot", "C) erkinlik, qisqalik, imo-ishoralar", "D) qat'iy tartib, rasmiylik, standart ifodalar"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) obrazlilik, badiiylik, hissiyot."
+            },
+            {
+                id: 29,
+                text: "Qaysi uslub ommani jonlantirish, kishilarning ongiga atrofda sodir bo'layotgan voqealarni singdirish, ularning ijtimoiy qarashlarini shakllantirish uchun xizmat qiladi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) publitsistik uslub", "D) rasmiy uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) publitsistik uslub."
+            },
+            {
+                id: 30,
+                text: "Publitsistik uslubning necha xil shakli bor?",
+                options: ["A) 2", "B) 3", "C) 4", "D) 5"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) 3. Gazeta-jurnal, radio-televidenie va internet uslublari."
+            },
+
+            // 31-40
+            {
+                id: 31,
+                text: "Publitsistik uslubga noto'gʻri ta'rif berilgan javobni toping.",
+                options: ["A) jamoatchilik fikrini shakllantirish", "B) qat'iy ilmiy terminlar asosida quriladi", "C) tashviqot va targ'ibot vositasi", "D) jamiyatdagi dolzarb muammolarni yoritadi"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) qat'iy ilmiy terminlar asosida quriladi. Publitsistik uslub ilmiy emas, balki ommabop uslubda bo'ladi."
+            },
+            {
+                id: 32,
+                text: "Tashviqot-targʻibot ishlarni olib borishda qo'llanadigan uslub ... hisoblanadi.",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) publitsistik uslub", "D) rasmiy uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) publitsistik uslub."
+            },
+            {
+                id: 33,
+                text: "Ommabop uslubning radio, televidenieda ishlatiladigan ko'rinishi nima deyiladi?",
+                options: ["A) gazeta-jurnal uslubi", "B) radio-televidenie uslubi", "C) internet uslubi", "D) kitob uslubi"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) radio-televidenie uslubi."
+            },
+            {
+                id: 34,
+                text: "Qaysi uslubda ijtimoiy-siyosiy so'zlar ko'p qo'llanadi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) publitsistik uslub", "D) rasmiy uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) publitsistik uslub."
+            },
+            {
+                id: 35,
+                text: "Publitsistik uslubga tegishli misolni toping.",
+                options: ["A) 'O'zbekiston Respublikasi Konstitutsiyasi'", "B) 'Oltin zanglamas' she'ri", "C) 'Yoshlar tashvishi' maqolasi", "D) 'Fizika fanidan darslik'"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) 'Yoshlar tashvishi' maqolasi."
+            },
+            {
+                id: 36,
+                text: "Kundalik hayotda uyda, ko'cha-ko'yda, ish joylarida va boshqa joylarda kishilarning bir-biri bilan erkin muloqotga kirishuvi qaysi uslub orqali yuzaga chiqadi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) so'zlashuv uslubi", "D) rasmiy uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) so'zlashuv uslubi."
+            },
+            {
+                id: 37,
+                text: "Qaysi uslubda gap qisqa, tushunarli, sodda bo'ladi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) so'zlashuv uslubi", "D) rasmiy uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) so'zlashuv uslubi."
+            },
+            {
+                id: 38,
+                text: "Qaysi uslubda nutqning to'liqligi, mantiqiyligi, izchilligi, aniqligi talab etiladi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) so'zlashuv uslubi", "D) rasmiy uslub"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) ilmiy uslub."
+            },
+            {
+                id: 39,
+                text: "Qaysi uslubda so'z va iboralarning ma'nosi aniq belgilangan bo'ladi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) so'zlashuv uslubi", "D) rasmiy uslub"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) ilmiy uslub."
+            },
+            {
+                id: 40,
+                text: "Qaysi uslubda ijtimoiy-siyosiy so'zlar ko'p qo'llanadi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) publitsistik uslub", "D) rasmiy uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) publitsistik uslub."
+            },
+
+            // 41-50
+            {
+                id: 41,
+                text: "Imo-ishora va mimikalar qaysi uslubda qo'llaniladi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) so'zlashuv uslubi", "D) rasmiy uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) so'zlashuv uslubi."
+            },
+            {
+                id: 42,
+                text: "Qaysi uslub hech qanday tayyorgarliksiz bayon qilinadi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) so'zlashuv uslubi", "D) rasmiy uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) so'zlashuv uslubi."
+            },
+            {
+                id: 43,
+                text: "Qaysi uslubda his-hayajon, unli so'zlar, to'xtalishlar ko'plab uchraydi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) so'zlashuv uslubi", "D) rasmiy uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) so'zlashuv uslubi."
+            },
+            {
+                id: 44,
+                text: "Qaysi uslubda lug'at tarkibining faol qismi va iboralar ko'p qo'llanadi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) so'zlashuv uslubi", "D) rasmiy uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) so'zlashuv uslubi."
+            },
+            {
+                id: 45,
+                text: "Qaysi uslubda nutq ko'proq og'zaki shaklda bo'ladi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) so'zlashuv uslubi", "D) rasmiy uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) so'zlashuv uslubi."
+            },
+            {
+                id: 46,
+                text: "Ilmiy uslub qanday janrlarda qo'llanadi?",
+                options: ["A) ma'ruzalar, darsliklar, ilmiy maqolalar", "B) roman, qissa, she'r", "C) qonun, qaror, farmon", "D) reportaj, intervyu, ocherk"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) ma'ruzalar, darsliklar, ilmiy maqolalar."
+            },
+            {
+                id: 47,
+                text: "Ilmiy uslubda nutqning qanday shakli ustunlik qiladi?",
+                options: ["A) yozma nutq", "B) og'zaki nutq", "C) aralash nutq", "D) imo-ishora nutqi"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) yozma nutq."
+            },
+            {
+                id: 48,
+                text: "Qaysi uslub ilmiy atamalar, ta'riflar, qoidalarga asoslanadi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) publitsistik uslub", "D) rasmiy uslub"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) ilmiy uslub."
+            },
+            {
+                id: 49,
+                text: "Qaysi uslub tabiat va ijtimoiy hayotdagi barcha narsa hamda hodisalar to'gʻrisida aniq, asoslangan, izchil ma'lumot berishda qo'llanadi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) publitsistik uslub", "D) rasmiy uslub"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) ilmiy uslub."
+            },
+            {
+                id: 50,
+                text: "Unda narsa-hodisa mohiyatini ta'riflash, tahlil qilish, sababini aniqlab, dalillar bilan isbotlash va asosli natijalarni bayon etish muhim hisoblanadi. Bu yerda qaysi uslub haqida gap ketgan?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) publitsistik uslub", "D) rasmiy uslub"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) ilmiy uslub."
+            },
+
+            // 51-60
+            {
+                id: 51,
+                text: "Ilmiy uslubdagi nutqqa xos xususiyatlarni ko'rsating.",
+                options: ["A) aniq, tushunarli, ta'sirli", "B) erkin, hissiyotli, jonli", "C) standart, qat'iy, rasmiy", "D) badiiy, obrazli, zavqli"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) aniq, tushunarli, ta'sirli."
+            },
+            {
+                id: 52,
+                text: "Ilmiy uslubning necha turi bor?",
+                options: ["A) 2", "B) 3", "C) 4", "D) 5"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) 3. Ilmiy-ommabop, ilmiy-texnik va ilmiy-rasmiy."
+            },
+            {
+                id: 53,
+                text: "Ilmiy uslubdagi o'ziga xos so'zlarni toping.",
+                options: ["A) sevgi, muhabbat, shoda", "B) fonetika, morfema, sintaksis", "C) qonun, ariza, farmon", "D) yashil, go'zal, katta"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) fonetika, morfema, sintaksis."
+            },
+            {
+                id: 54,
+                text: "Qaysi turdagi nutq uslubi ijtimoiy-siyosiy, iqtisodiy, huquqiy va ma'muriy masalalarni o'z ichiga oladi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) rasmiy uslub", "D) publitsistik uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) rasmiy uslub."
+            },
+            {
+                id: 55,
+                text: "Rasmiy uslubga xos xususiyatlarni toping.",
+                options: ["A) hissiyot, erkinlik, soddalik", "B) obrazlilik, ta'sirlilik, bo'yoqdorlik", "C) qat'iylik, rasmiylik, standartlik", "D) aniqlik, isbotlilik, terminlarga boylik"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) qat'iylik, rasmiylik, standartlik."
+            },
+            {
+                id: 56,
+                text: "Rasmiy uslubda qanday gaplar ko'p ishlatiladi?",
+                options: ["A) sodda gaplar", "B) qo'shma gaplar", "C) murakkab gaplar", "D) undov gaplar"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) sodda gaplar."
+            },
+            {
+                id: 57,
+                text: "Iqtisodiyotga oid maqolni toping.",
+                options: ["A) 'Yoshlar tashvishi'", "B) 'Bozor iqtisodiyoti'", "C) 'Tabiat go'zalligi'", "D) 'She'r san'ati'"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) 'Bozor iqtisodiyoti'."
+            },
+            {
+                id: 58,
+                text: "Iqtisodiyotga oid bo'lmagan maqolni toping.",
+                options: ["A) 'Bozor iqtisodiyoti'", "B) 'Tadbirkorlik asoslari'", "C) 'She'r san'ati'", "D) 'Iste'mol bozori'"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) 'She'r san'ati'."
+            },
+            {
+                id: 59,
+                text: "Qaysi uslubdagi hujjatlar qisqa, aniq, barcha uchun tushunarli qilib tuziladi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) rasmiy uslub", "D) publitsistik uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) rasmiy uslub."
+            },
+            {
+                id: 60,
+                text: "Qaysi uslubda 'qaror qilindi', 'inobatga olinsin' kabi so'z va so'z birikmalari ko'plab uchraydi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) rasmiy uslub", "D) publitsistik uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) rasmiy uslub."
+            },
+
+            // 61-70
+            {
+                id: 61,
+                text: "Qaysi uslubda 'xulosa', 'e'lon', 'farmon' kabi so'zlar ko'p qo'llanadi?",
+                options: ["A) ilmiy uslub", "B) badiiy uslub", "C) rasmiy uslub", "D) publitsistik uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) rasmiy uslub."
+            },
+            {
+                id: 62,
+                text: "Rasmiy uslubning necha turi bor?",
+                options: ["A) 2", "B) 3", "C) 4", "D) 5"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) 4. Qonunchilik, diplomatiya, ma'muriy-idora va fuqarolik uslublari."
+            },
+            {
+                id: 63,
+                text: "Tilning lug'at boyligi nechta guruhga bo'linadi?",
+                options: ["A) 2", "B) 3", "C) 4", "D) 5"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) 2. Uslubiy bo'yoqdor so'zlar va uslubiy betaraf so'zlar."
+            },
+            {
+                id: 64,
+                text: "Uslubiy bo'yoqdor so'zlar nechta guruhga bo'linadi?",
+                options: ["A) 2", "B) 3", "C) 4", "D) 5"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) 3. Badiiy uslub, ilmiy uslub va rasmiy uslubga xos so'zlar."
+            },
+            {
+                id: 65,
+                text: "'qonun', 'qaror', 'farmon' so'zlari qaysi uslubga xoslangan so'zlar hisoblanadi?",
+                options: ["A) badiiy uslub", "B) ilmiy uslub", "C) rasmiy uslub", "D) publitsistik uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) rasmiy uslub."
+            },
+            {
+                id: 66,
+                text: "'bahor', 'g'uncha', 'visol', 'shoda' so'zlari qaysi uslubga xoslangan so'zlar hisoblanadi?",
+                options: ["A) badiiy uslub", "B) ilmiy uslub", "C) rasmiy uslub", "D) publitsistik uslub"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) badiiy uslub."
+            },
+            {
+                id: 67,
+                text: "'ma'rifat', 'adabiyot', 'san'at' so'zlari qaysi uslubga xoslangan so'zlar hisoblanadi?",
+                options: ["A) badiiy uslub", "B) ilmiy uslub", "C) rasmiy uslub", "D) publitsistik uslub"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) badiiy uslub."
+            },
+            {
+                id: 68,
+                text: "'bayonnoma', 'nota' so'zlari qaysi uslubga xoslangan so'zlar hisoblanadi?",
+                options: ["A) badiiy uslub", "B) ilmiy uslub", "C) rasmiy uslub", "D) publitsistik uslub"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) rasmiy uslub."
+            },
+            {
+                id: 69,
+                text: "'osmon', 'yer', 'daryo', 'tosh', 'suv' so'zlari qaysi uslubga xoslangan so'zlar hisoblanadi?",
+                options: ["A) badiiy uslub", "B) ilmiy uslub", "C) rasmiy uslub", "D) uslubiy betaraf so'zlar"],
+                correct: 3,
+                explanation: "To'g'ri javob: D) uslubiy betaraf so'zlar."
+            },
+            {
+                id: 70,
+                text: "'fonetika', 'artikulyatsiya', 'urgʻu' so'zlari qaysi uslubga xoslangan so'zlar hisoblanadi?",
+                options: ["A) badiiy uslub", "B) ilmiy uslub", "C) rasmiy uslub", "D) publitsistik uslub"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) ilmiy uslub."
+            },
+
+            // 71-80
+            {
+                id: 71,
+                text: "Tilning grammatik qurilishi ... deyiladi.",
+                options: ["A) morfologiya", "B) sintaksis", "C) grammatika", "D) lug'at"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) grammatika."
+            },
+            {
+                id: 72,
+                text: "Nutq jarayonida alohida so'zlar va iboralar sifatida qo'llanadigan soʻzlar ... deyiladi.",
+                options: ["A) atama", "B) so'z birikmasi", "C) nutq", "D) gap"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) atama."
+            },
+            {
+                id: 73,
+                text: "Atamalarning barchasi ... ga tegishli bo'ladi.",
+                options: ["A) badiiy uslub", "B) ilmiy uslub", "C) rasmiy uslub", "D) publitsistik uslub"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) ilmiy uslub."
+            },
+            {
+                id: 74,
+                text: "Atamalarni umumiy iste'mol so'zlaridan farqlaydigan jihatlarni ko'rsating.",
+                options: ["A) ta'rif, izchillik, mantiqiylik", "B) hissiyot, erkinlik, soddalik", "C) obrazlilik, ta'sirlilik, bo'yoqdorlik", "D) qat'iylik, rasmiylik, standartlik"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) ta'rif, izchillik, mantiqiylik."
+            },
+            {
+                id: 75,
+                text: "Iqtisodiy so'zlar qaysi tilda yaratilgan?",
+                options: ["A) o'zbek tili", "B) rus tili", "C) arab tili", "D) ingliz tili"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) arab tili. Iqtisodiy atamalarning ko'pi arab tilidan o'zlashgan."
+            },
+            {
+                id: 76,
+                text: "Tovar va xizmatlar sotiladigan joy ... deyiladi.",
+                options: ["A) yarmarka", "B) do'kon", "C) festival", "D) seminar"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) yarmarka."
+            },
+            {
+                id: 77,
+                text: "Hujjat so'zi qaysi tildan olingan?",
+                options: ["A) arab tili", "B) fors tili", "C) rus tili", "D) lotin tili"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) arab tili. 'Hujjat' so'zi arabcha 'hujja' so'zidan olingan."
+            },
+            {
+                id: 78,
+                text: "Hujjatlarda asosan, qanday gaplar ishlatiladi?",
+                options: ["A) sodda gaplar", "B) qo'shma gaplar", "C) murakkab gaplar", "D) undov gaplar"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) sodda gaplar."
+            },
+            {
+                id: 79,
+                text: "Hujjatlar tuzilish o'rniga ko'ra qanday turlarga bo'linadi?",
+                options: ["A) shaxsiy va rasmiy", "B) oddiy va murakkab", "C) qisqa va uzun", "D) yakka va jamoa"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) shaxsiy va rasmiy."
+            },
+            {
+                id: 80,
+                text: "Hujjatlar mazmuniga ko'ra necha turli bo'ladi?",
+                options: ["A) 2", "B) 3", "C) 4", "D) 5"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) 3. Ma'muriy, tashkiliy va moliyaviy hujjatlar."
+            },
+
+            // 81-90
+            {
+                id: 81,
+                text: "Ma'muriy hujjatlarga misol toping.",
+                options: ["A) ariza, ma'lumotnoma, bayonnoma", "B) qonun, qaror, farmon", "C) shartnoma, kontrakt, akt", "D) buxgalteriya hisoboti, kassa kitobi"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) ariza, ma'lumotnoma, bayonnoma."
+            },
+            {
+                id: 82,
+                text: "Tashkiliy hujjatlarga misol toping.",
+                options: ["A) ariza, ma'lumotnoma, bayonnoma", "B) qonun, qaror, farmon", "C) shartnoma, kontrakt, akt", "D) buxgalteriya hisoboti, kassa kitobi"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) qonun, qaror, farmon."
+            },
+            {
+                id: 83,
+                text: "Moliyaviy hujjatlarga misol toping.",
+                options: ["A) ariza, ma'lumotnoma, bayonnoma", "B) qonun, qaror, farmon", "C) shartnoma, kontrakt, akt", "D) buxgalteriya hisoboti, kassa kitobi"],
+                correct: 3,
+                explanation: "To'g'ri javob: D) buxgalteriya hisoboti, kassa kitobi."
+            },
+            {
+                id: 84,
+                text: "Ma'lum bir shaxsning o'z huquqlarini amalga oshirish yoki manfaatlarini himoya qilish maqsadida yuqori turuvchi tashkilot yoki mansabdor shaxsga yozadigan yozma murojaati ... deyiladi.",
+                options: ["A) ariza", "B) iltimosnoma", "C) xotira", "D) avtobiografiya"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) ariza."
+            },
+            {
+                id: 85,
+                text: "Qaysi hujjat asosan, qo'lda yoziladi va mazmuni erkin bayon qilinadi?",
+                options: ["A) ariza", "B) iltimosnoma", "C) xotira", "D) avtobiografiya"],
+                correct: 3,
+                explanation: "To'g'ri javob: D) avtobiografiya."
+            },
+            {
+                id: 86,
+                text: "Qaysi hujjatda uning ijobiy xususiyatlari ko'rsatilishi bilan birga, keyinchalik uning zimmasiga yuklatiladigan vazifani bajara olishiga ishonch bildiriladi?",
+                options: ["A) xarakteristika", "B) tavsiyanoma", "C) ma'lumotnoma", "D) attestat"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) tavsiyanoma."
+            },
+            {
+                id: 87,
+                text: "Ma'lum bir shaxsning mehnat va ijtimoiy faoliyati, shuningdek, uning o'ziga xos xislat va fazilatlarini aks ettiruvchi rasmiy hujjat nima deyiladi?",
+                options: ["A) xarakteristika", "B) tavsiyanoma", "C) ma'lumotnoma", "D) attestat"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) xarakteristika."
+            },
+            {
+                id: 88,
+                text: "Qaysi hujjat muassasa ma'muriyati yoki jamoat tashkilotlari tomonidan xodimga bir qancha maqsadlar uchun beriladi?",
+                options: ["A) xarakteristika", "B) tavsiyanoma", "C) ma'lumotnoma", "D) attestat"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) xarakteristika."
+            },
+            {
+                id: 89,
+                text: "Biror kishining muassasadan ma'lumot olishni so'rab yozgan yozma murojaati ... deyiladi.",
+                options: ["A) ariza", "B) iltimosnoma", "C) xat", "D) bildirishnoma"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) iltimosnoma."
+            },
+            {
+                id: 90,
+                text: "Qanday hujjatda uning ijobiy xususiyatlari ko'rsatilishi bilan birga, keyinchalik uning zimmasiga yuklatiladigan vazifani bajara olishiga ishonch bildiriladi?",
+                options: ["A) xarakteristika", "B) tavsiyanoma", "C) ma'lumotnoma", "D) attestat"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) tavsiyanoma."
+            },
+
+            // 91-100
+            {
+                id: 91,
+                text: "Qaysi hujjatda biror bir shaxsning, tashkilot yoki uning bo'limi, guruhi faoliyati haqida ma'lumot beriladi?",
+                options: ["A) hisobot", "B) ma'lumotnoma", "C) xabar", "D) doklad"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) ma'lumotnoma."
+            },
+            {
+                id: 92,
+                text: "Qaysi hujjat biror-bir majlis, yig'ilish, kengashda muhokama etilgan masalalarni qat'iy tartibda yozma qayd etadi?",
+                options: ["A) bayonnoma", "B) ma'lumotnoma", "C) xabar", "D) doklad"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) bayonnoma."
+            },
+            {
+                id: 93,
+                text: "Qaysi hujjatda ish jarayonida xodim tomonidan sodir etilgan ba'zi xatti-harakatlar va ularning sabablari izohlanadi, dalillanadi?",
+                options: ["A) tushuntirish xati", "B) ma'lumotnoma", "C) xabar", "D) doklad"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) tushuntirish xati."
+            },
+            {
+                id: 94,
+                text: "Qaysi hujjat xodim haqida muayyan qarorga kelish, unga nisbatan tegishli intizomiy jazo chorasi qo'llash yoki uni rag'batlantirish uchun asos bo'ladi?",
+                options: ["A) tushuntirish xati", "B) ma'lumotnoma", "C) xabar", "D) doklad"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) tushuntirish xati."
+            },
+            {
+                id: 95,
+                text: "Jamoat tashkilotlari tomonidan biror-bir ishga tayinlash, lavozimidan ozod etish yoki rag'batlantirish kabi masalalarni hal qilish maqsadida beriladigan hujjat ... deyiladi.",
+                options: ["A) buyruq", "B) qaror", "C) farmon", "D) xulosa"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) buyruq."
+            },
+            {
+                id: 96,
+                text: "Biror-bir voqea, xabar, topshiriq va h.k.ni xalqqa xabar qilish uchun qo'llanuvchi yozma axborot nima deb ataladi?",
+                options: ["A) elon", "B) xabar", "C) ma'lumot", "D) bildirishnoma"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) elon."
+            },
+            {
+                id: 97,
+                text: "Qanday hujjatda muayyan vaqt uchun rejalashtirilgan ishlar, topshiriqlarning bajarilishi, turli xil safarlar yakuni haqida ma'lumot beriladi?",
+                options: ["A) hisobot", "B) ma'lumotnoma", "C) xabar", "D) doklad"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) hisobot."
+            },
+            {
+                id: 98,
+                text: "Biror-bir tantanali tadbirga taklif etish uchun qo'llanadigan yozma axborot nima deyiladi?",
+                options: ["A) taklifnoma", "B) elon", "C) xabar", "D) ma'lumot"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) taklifnoma."
+            },
+            {
+                id: 99,
+                text: "Qaysi hujjatda ish jarayonida xodim tomonidan sodir etilgan ba'zi xatti-harakatlar va ularning sabablari izohlanadi, dalillanadi?",
+                options: ["A) hisobot", "B) ma'lumotnoma", "C) xabar", "D) doklad"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) hisobot."
+            },
+            {
+                id: 100,
+                text: "Qaysi hujjat xodim haqida muayyan qarorga kelish, unga nisbatan tegishli intizomiy jazo chorasi qo'llash yoki uni rag'batlantirish uchun asos bo'ladi?",
+                options: ["A) tushuntirish xati", "B) ma'lumotnoma", "C) xabar", "D) doklad"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) tushuntirish xati."
+            },
+
+            // 101-110
+            {
+                id: 101,
+                text: "Qaysi so'zning imlosi to'g'ri?",
+                options: ["A) Ma'qul", "B) Makul", "C) Maqul", "D) Maq'ul"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) Ma'qul. 'Ma'qul' so'zida tutuq belgisi qo'yilishi kerak."
+            },
+            {
+                id: 102,
+                text: "Qaysi so'zning imlosi noto'g'ri?",
+                options: ["A) San'at", "B) A'lo", "C) Mo'min", "D) Ta'sirlilik"],
+                correct: 3,
+                explanation: "To'g'ri javob: D) Ta'sirlilik. 'Ta'sirlilik' noto'g'ri, 'ta'sirlilik' bo'lishi kerak."
+            },
+            {
+                id: 103,
+                text: "Ma'no jihatdan o'zaro qarama-qarshi so'zlar ... deb ataladi.",
+                options: ["A) sinonim", "B) antonim", "C) omonim", "D) paronim"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) antonim."
+            },
+            {
+                id: 104,
+                text: "Ma'nosi bir-biriga yaqin so'zlar ... deb ataladi.",
+                options: ["A) sinonim", "B) antonim", "C) omonim", "D) paronim"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) sinonim."
+            },
+            {
+                id: 105,
+                text: "Yozilishi bir xil, ammo ma'nosi har xil so'zlar ... deb ataladi.",
+                options: ["A) sinonim", "B) antonim", "C) omonim", "D) paronim"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) omonim."
+            },
+            {
+                id: 106,
+                text: "Narsa-buyum, shaxslarni yoki joy nomlarini bildiradigan soʻzlar ... deb ataladi.",
+                options: ["A) ot", "B) sifat", "C) son", "D) olmosh"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) ot."
+            },
+            {
+                id: 107,
+                text: "Tushum kelishigi qoʻshimchasi toʻgʻri qoʻllanilgan qatorni toping.",
+                options: ["A) kitobni, daftarni, qalamni", "B) kitobni, daftar, qalamni", "C) kitob, daftarni, qalam", "D) kitobni, daftarni, qalam"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) kitobni, daftarni, qalamni."
+            },
+            {
+                id: 108,
+                text: "Qaratqich kelishigi qoʻshimchasi notoʻgʻri qoʻllanilgan qatorni toping.",
+                options: ["A) maktabning, uyning, bog'ning", "B) maktabning, uy, bog'ning", "C) maktab, uyning, bog'", "D) maktabning, uyning, bog'"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) maktabning, uy, bog'ning. 'Uy' so'ziga qaratqich kelishigi qo'shilmagan."
+            },
+            {
+                id: 109,
+                text: "Juda ajoyibdir inson... O'zining hayoti... o'zi barpo etadi. Nuqtalar o'rniga tegishli qo'shimchani qoʻying.",
+                options: ["A) ni, ni", "B) ga, ga", "C) da, da", "D) dan, dan"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) ni, ni. 'Insonni', 'hayotini'."
+            },
+            {
+                id: 110,
+                text: "Bu er... yashash qanchalar go'zal! Nuqtalar o'rniga tegishli qo'shimchani qoʻying.",
+                options: ["A) ni", "B) da", "C) ga", "D) dan"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) da. 'Erda'."
+            },
+
+            // 111-120
+            {
+                id: 111,
+                text: "So'zlarni bogʻlovchi, gapning ma'nosini to'ldiruvchi so'zlar ... deb ataladi.",
+                options: ["A) bogʻlovchi", "B) yuklama", "C) koʻmakchi", "D) undosh"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) koʻmakchi."
+            },
+            {
+                id: 112,
+                text: "So'z yoki gapning ma'nosini kuchaytiruvchi, o'zgartiruvchi so'zlar ... deb ataladi.",
+                options: ["A) bogʻlovchi", "B) yuklama", "C) koʻmakchi", "D) undosh"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) yuklama."
+            },
+            {
+                id: 113,
+                text: "Gapning qismlarini yoki gaplarni o'zaro bogʻlovchi so'zlar ... deb ataladi.",
+                options: ["A) bogʻlovchi", "B) yuklama", "C) koʻmakchi", "D) undosh"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) bogʻlovchi."
+            },
+            {
+                id: 114,
+                text: "So'z yoki gapning ma'nosini kuchaytiruvchi, o'zgartiruvchi so'zlar ...dir.",
+                options: ["A) yuklama", "B) bogʻlovchi", "C) koʻmakchi", "D) undosh"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) yuklama."
+            },
+            {
+                id: 115,
+                text: "Qaysi gapda koʻmakchi ishtirok etmagan?",
+                options: ["A) U menga kitob berdi.", "B) Men uyga bordim.", "C) Bu kitob juda qiziq.", "D) U bilan suhbatlashdim."],
+                correct: 2,
+                explanation: "To'g'ri javob: C) Bu kitob juda qiziq. Bu gapda ko'makchi yo'q."
+            },
+            {
+                id: 116,
+                text: "Qaysi gapda koʻmakchi ishtirok etgan?",
+                options: ["A) Havzo ochiq.", "B) Daraxt baland.", "C) U menga qaradi.", "D) Gul chiroyli."],
+                correct: 2,
+                explanation: "To'g'ri javob: C) U menga qaradi. 'menga' so'zida ko'makchi bor."
+            },
+            {
+                id: 117,
+                text: "Qaysi gapda bogʻlovchi ishtirok etgan?",
+                options: ["A) Ota va ona keldi.", "B) Uy qurildi.", "C) Mehmon keladi.", "D) Dars boshlandi."],
+                correct: 0,
+                explanation: "To'g'ri javob: A) Ota va ona keldi. 'va' so'zi bog'lovchi."
+            },
+            {
+                id: 118,
+                text: "Qaysi gapda yuklama ishtirok etgan?",
+                options: ["A) U keldimi?", "B) U kitob o'qidi.", "C) U tez yugurdi.", "D) U chiroyli gapirdi."],
+                correct: 0,
+                explanation: "To'g'ri javob: A) U keldimi? 'mi' so'zi yuklama."
+            },
+            {
+                id: 119,
+                text: "Qaysi soʻzlar sinonim emas?",
+                options: ["A) yaxshi - chiroyli", "B) tez - shoshilinch", "C) katta - ulkan", "D) go'zal - suluv"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) yaxshi - chiroyli."
+            },
+            {
+                id: 120,
+                text: "Qaysi soʻzlar antonim emas?",
+                options: ["A) katta - kichik", "B) tez - sekin", "C) yaxshi - yomon", "D) go'zal - chiroyli"],
+                correct: 3,
+                explanation: "To'g'ri javob: D) go'zal - chiroyli. Bular sinonim."
+            },
+
+            // 121-130
+            {
+                id: 121,
+                text: "Qaysi soʻzlar sinonim?",
+                options: ["A) baland - past", "B) qizil - yashil", "C) go'zal - chiroyli", "D) uzoq - yaqin"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) go'zal - chiroyli."
+            },
+            {
+                id: 122,
+                text: "Qaysi soʻzlar antonim?",
+                options: ["A) baland - past", "B) go'zal - chiroyli", "C) tez - shoshilinch", "D) qizil - yashil"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) baland - past."
+            },
+            {
+                id: 123,
+                text: "Qaysi soʻzlar sinonim emas?",
+                options: ["A) baxtli - shod", "B) do'st - o'rtoq", "C) go'zal - chiroyli", "D) qizil - yashil"],
+                correct: 3,
+                explanation: "To'g'ri javob: D) qizil - yashil."
+            },
+            {
+                id: 124,
+                text: "Qaysi qatordagi so'zlar faqat ot turkumiga mansub?",
+                options: ["A) kitob, daftar, qalam", "B) yaxshi, go'zal, katta", "C) o'qimoq, yozmoq, kelmoq", "D) u, bu, shu"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) kitob, daftar, qalam."
+            },
+            {
+                id: 125,
+                text: "Qaysi qatorda faqat otlar berilgan?",
+                options: ["A) maktab, uy, bog'", "B) yaxshi, go'zal, katta", "C) o'qimoq, yozmoq, kelmoq", "D) u, bu, shu"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) maktab, uy, bog'."
+            },
+            {
+                id: 126,
+                text: "... soʻzlarning oʻzaro birikish usullarini, soʻz birikmasi va gaplarning qurilishi va ifoda xususiyatlarini oʻrganuvchi boʻlimdir.",
+                options: ["A) sintaksis", "B) morfologiya", "C) fonetika", "D) leksikologiya"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) sintaksis."
+            },
+            {
+                id: 127,
+                text: "Gapning ifoda maqsadiga necha turi bor?",
+                options: ["A) 3", "B) 4", "C) 5", "D) 6"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) 4. Darak, so'roq, buyruq va undov gaplar."
+            },
+            {
+                id: 128,
+                text: "Gap bo'laklari nechta?",
+                options: ["A) 3", "B) 4", "C) 5", "D) 6"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) 5. Ega, kesim, to'ldiruvchi, aniqlovchi va hol."
+            },
+            {
+                id: 129,
+                text: "Gapning bosh bo'laklarini toping.",
+                options: ["A) ega, kesim", "B) to'ldiruvchi, aniqlovchi", "C) hol, ega", "D) kesim, hol"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) ega, kesim."
+            },
+            {
+                id: 130,
+                text: "Gapning ikkinchi darajali bo'laklarini toping.",
+                options: ["A) ega, kesim", "B) to'ldiruvchi, aniqlovchi, hol", "C) hol, ega", "D) kesim, hol"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) to'ldiruvchi, aniqlovchi, hol."
+            },
+
+            // 131-140
+            {
+                id: 131,
+                text: "O'zbek tilida nechta kelishik bor?",
+                options: ["A) 3", "B) 4", "C) 5", "D) 6"],
+                correct: 3,
+                explanation: "To'g'ri javob: D) 6. Bosh, qaratqich, tushum, jo'nalish, o'rin-payt, chiqish kelishiklari."
+            },
+            {
+                id: 132,
+                text: "Tijorat banklari... respublika iqtisodiyotining asosiy bo'g'inlaridan biri. Nuqtalar o'rniga tegishli qo'shimchani qoʻying.",
+                options: ["A) da", "B) ga", "C) dan", "D) ni"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) da. 'Tijorat banklarida'."
+            },
+            {
+                id: 133,
+                text: "Iqtisodiyotga oid atamalar berilgan qatorni toping.",
+                options: ["A) bozor, narx, talab", "B) she'r, hikoya, roman", "C) daraxt, gul, bog'", "D) kitob, daftar, qalam"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) bozor, narx, talab."
+            },
+            {
+                id: 134,
+                text: "Tadbirkorlik ... bagʻishlangan telekoʻrsatuv namoyish etildi. Nuqtalar o'rniga tegishli qo'shimchani qoʻying.",
+                options: ["A) da", "B) ga", "C) dan", "D) ni"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) ga. 'Tadbirkorlikka'."
+            },
+            {
+                id: 135,
+                text: "Moddiy boylik ... inson ehtiyojini qondirishga xizmat qiladi. Nuqtalar o'rniga tegishli qo'shimchani qoʻying.",
+                options: ["A) da", "B) ga", "C) dan", "D) ni"],
+                correct: 3,
+                explanation: "To'g'ri javob: D) ni. 'Moddiy boylikni'."
+            },
+            {
+                id: 136,
+                text: "Qaysi qatorda iqtisodiyotga oid atamalar berilgan?",
+                options: ["A) bozor, narx, talab", "B) she'r, hikoya, roman", "C) daraxt, gul, bog'", "D) kitob, daftar, qalam"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) bozor, narx, talab."
+            },
+            {
+                id: 137,
+                text: "Atamalar berilmagan qatorni aniqlang.",
+                options: ["A) bozor, narx, talab", "B) she'r, hikoya, roman", "C) investitsiya, kredit, depozit", "D) import, eksport, valyuta"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) she'r, hikoya, roman. Bu so'zlar atama emas."
+            },
+            {
+                id: 138,
+                text: "'kuchli - zaif' so'zlari qanday so'z?",
+                options: ["A) sinonim", "B) antonim", "C) omonim", "D) paronim"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) antonim."
+            },
+            {
+                id: 139,
+                text: "To'g'ri tarjima qilingan qatorni toping ('компьютер').",
+                options: ["A) kompyuter", "B) kompyuter", "C) kompiyuter", "D) kompyutr"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) kompyuter."
+            },
+            {
+                id: 140,
+                text: "Noto'g'ri tarjima qilingan qatorni toping ('информация').",
+                options: ["A) ma'lumot", "B) axborot", "C) xabar", "D) malumot"],
+                correct: 3,
+                explanation: "To'g'ri javob: D) malumot. 'Ma'lumot' to'g'ri."
+            },
+
+            // 141-150
+            {
+                id: 141,
+                text: "To'g'ri tarjima qilingan qatorni toping ('инвестиция').",
+                options: ["A) investitsiya", "B) investisiya", "C) invistitsiya", "D) investitsiy"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) investitsiya."
+            },
+            {
+                id: 142,
+                text: "'программирование' so'zining to'g'ri tarjimasini toping.",
+                options: ["A) dasturlash", "B) programma", "C) dastur", "D) kodlash"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) dasturlash."
+            },
+            {
+                id: 143,
+                text: "'никогда' so'zining to'g'ri tarjimasini toping.",
+                options: ["A) hech qachon", "B) juda tez", "C) juda sekin", "D) juda qiyin"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) hech qachon."
+            },
+            {
+                id: 144,
+                text: "'копирование' so'zining to'g'ri tarjimasini toping.",
+                options: ["A) nusxa ko'chirish", "B) chop etish", "C) yozish", "D) o'qish"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) nusxa ko'chirish."
+            },
+            {
+                id: 145,
+                text: "Do'st, jigar, og'ayni, oshna so'zlari qanday so'z?",
+                options: ["A) sinonim", "B) antonim", "C) omonim", "D) paronim"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) sinonim."
+            },
+            {
+                id: 146,
+                text: "Qayg'uli, xafa so'zlari qanday so'z?",
+                options: ["A) sinonim", "B) antonim", "C) omonim", "D) paronim"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) sinonim."
+            },
+            {
+                id: 147,
+                text: "Kim kitob o'qish... to'xtasa, biling..., u fikrlash... ham to'xtagan bo'ladi. Nuqtalar o'rniga kerakli qo'shimchani qo'ying.",
+                options: ["A) ni, ki, ni", "B) dan, ki, dan", "C) ga, chi, ni", "D) ni, chi, dan"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) dan, ki, dan. 'o'qishdan to'xtasa, bilingki, fikrlashdan ham'."
+            },
+            {
+                id: 148,
+                text: "Bozor iqtisodiyoti... faoliyat ko'rsatishi asosan bozor mexanizmlari orqali amal... oshiriladi. Nuqtalar o'rniga kerakli qo'shimchani qo'ying.",
+                options: ["A) ning, ga", "B) ni, ni", "C) da, da", "D) ga, ni"],
+                correct: 0,
+                explanation: "To'g'ri javob: A) ning, ga. 'Iqtisodiyotning', 'amalga oshiriladi'."
+            },
+            {
+                id: 149,
+                text: "Qaysi so'zning imlosi to'g'ri?",
+                options: ["A) S'an'at", "B) Sanat", "C) San'at", "D) S'anat"],
+                correct: 2,
+                explanation: "To'g'ri javob: C) San'at."
+            },
+            {
+                id: 150,
+                text: "Qaysi so'zning imlosi noto'g'ri?",
+                options: ["A) Mo'jiza", "B) Mu'jiza", "C) Mo'jza", "D) Mo'jiza"],
+                correct: 1,
+                explanation: "To'g'ri javob: B) Mu'jiza. 'Mo'jiza' to'g'ri."
+            }
+            
+        ];
+        // =================================================================================
+        //                   КОНЕЦ БЛОКА 150 ВОПРОСОВ
+        // =================================================================================
+
+
+        // Структура для хранения перемешанных вариантов
+        let shuffledOptionsMap = [];
+
+        // Dasturni ishga tushirish
+        function init() {
+            loadingElement.style.display = 'none';
+            // Установка начального общего числа вопросов
+            const initialTotal = allQuestions.length;
+            totalQuestionsElement.textContent = initialTotal;
+            unansweredElement.textContent = initialTotal;
+
+            setupTest();
+        }
+
+        // Вспомогательная функция для перемешивания массива (для вариантов ответа)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // Подготовка вопросов (перемешивание вариантов и их индексов)
+        function prepareQuestions() {
+            shuffledOptionsMap = [];
+            selectedQuestions.forEach((q, qIndex) => {
+                // Включаем объяснение в объект, чтобы не потерять
+                const originalOptions = [...q.options];
+                const originalCorrectIndex = q.correct;
+                
+                const optionsWithIndices = originalOptions.map((text, index) => ({ text, index }));
+                
+                shuffleArray(optionsWithIndices);
+                
+                const newCorrectIndex = optionsWithIndices.findIndex(opt => opt.index === originalCorrectIndex);
+
+                shuffledOptionsMap[qIndex] = {
+                    shuffledOptions: optionsWithIndices.map(opt => opt.text),
+                    newCorrectIndex: newCorrectIndex,
+                    explanation: q.explanation // Сохраняем объяснение
+                };
+            });
+        }
+
+
+        // Testni sozlash
+        function setupTest() {
+            let numQuestions;
+
+            if (allQuestions.length === 0) {
+                 quizContainer.innerHTML = '<div class="loading" style="color: #b21f1f; font-weight: bold;">XATOLIK: Savollar yuklanmagan! Iltimos, "allQuestions" massiviga savollarni kiriting.</div>';
+                 quizContainer.style.display = 'block';
+                 return;
+            }
+
+            // Логика выбора режима
+            if (testMode === 'full') {
+                numQuestions = allQuestions.length;
+                selectedQuestions = [...allQuestions];
+            } else if (testMode === 'half') {
+                numQuestions = 50;
+                selectedQuestions = getRandomQuestions(allQuestions, numQuestions);
+            } else { // testMode === 'short' (25 вопросов)
+                numQuestions = 25;
+                selectedQuestions = getRandomQuestions(allQuestions, numQuestions);
+            }
+            
+            // На этом этапе у нас есть отобранный список вопросов (selectedQuestions), 
+            // теперь перемешиваем их варианты ответа
+            prepareQuestions();
+
+            userAnswers = new Array(selectedQuestions.length).fill(null);
+            currentQuestionIndex = 0;
+            correctCount = 0;
+            incorrectCount = 0;
+
+            // Обновление общего числа вопросов в статистике
+            totalQuestionsElement.textContent = selectedQuestions.length;
+            unansweredElement.textContent = selectedQuestions.length;
+            correctAnswersElement.textContent = '0';
+            incorrectAnswersElement.textContent = '0';
+            
+            quizContainer.style.display = 'block';
+            resultContainer.style.display = 'none';
+            renderQuestion();
+            updateStats();
+        }
+
+        // Savolni ekranga chiqarish
+        function renderQuestion() {
+            if (selectedQuestions.length === 0) {
+                quizContainer.innerHTML = '<div class="loading">Test uchun savollar mavjud emas.</div>';
+                return;
+            }
+
+            const question = selectedQuestions[currentQuestionIndex];
+            const currentShuffledData = shuffledOptionsMap[currentQuestionIndex];
+            
+            // HTML Savol kontenteri
+            let questionHtml = `
+                <div class="question" data-question-id="${question.id}">
+                    <div class="question-number">Savol ${currentQuestionIndex + 1} / ${selectedQuestions.length}</div>
+                    <div class="question-text" id="question-text">${question.text}</div>
+                    <div class="options" id="options-container">
+            `;
+            
+            // Варианты ответов
+            currentShuffledData.shuffledOptions.forEach((option, index) => {
+                const isSelected = userAnswers[currentQuestionIndex] === index;
+                const isCorrectIndex = index === currentShuffledData.newCorrectIndex;
+                
+                let optionClass = 'option';
+                if (isSelected) optionClass += ' selected';
+                
+                // Показать правильный/неправильный ответ, если ответ уже дан
+                if (userAnswers[currentQuestionIndex] !== null) {
+                    if (isCorrectIndex) optionClass += ' correct';
+                    else if (isSelected && !isCorrectIndex) optionClass += ' incorrect';
+                }
+
+                questionHtml += `
+                    <div class="${optionClass}" data-index="${index}" onclick="handleAnswerClick(${index}, this)">
+                        ${String.fromCharCode(65 + index)}) ${option}
+                    </div>
+                `;
+            });
+
+            questionHtml += `
+                    </div>
+                `;
+
+            // Блок объяснения
+            if (userAnswers[currentQuestionIndex] !== null) {
+                questionHtml += `
+                    <div class="explanation" style="display: block;">
+                        <div class="explanation-title">Tushuntirish:</div>
+                        ${currentShuffledData.explanation}
+                    </div>
+                `;
+            }
+
+            questionHtml += `
+                </div>
+            `;
+
+
+            // Навигационные кнопки
+            questionHtml += `
+                <div class="controls">
+                    <button id="prev-btn" onclick="goToPrevQuestion()" ${currentQuestionIndex === 0 ? 'disabled' : ''}>&larr; Avvalgi</button>
+                    <button id="next-btn" onclick="goToNextQuestion()" style="display: ${currentQuestionIndex === selectedQuestions.length - 1 ? 'none' : 'block'};">Keyingi &rarr;</button>
+                    <button id="submit-btn" onclick="submitTest()" style="display: ${currentQuestionIndex === selectedQuestions.length - 1 ? 'block' : 'none'};">Testni Yakunlash</button>
+                </div>
+            `;
+
+            quizContainer.innerHTML = questionHtml;
+            currentQuestionElement.textContent = currentQuestionIndex + 1;
+
+            // Блокируем ответы после первого выбора
+            if (userAnswers[currentQuestionIndex] !== null) {
+                const options = quizContainer.querySelectorAll('.option');
+                options.forEach(opt => opt.onclick = null);
+            }
+        }
+
+        // Javobni qayd etish
+        function handleAnswerClick(selectedIndex, element) {
+            if (userAnswers[currentQuestionIndex] !== null) return; // Нельзя изменить ответ
+
+            const currentShuffledData = shuffledOptionsMap[currentQuestionIndex];
+            userAnswers[currentQuestionIndex] = selectedIndex;
+            
+            const options = quizContainer.querySelectorAll('.option');
+            
+            // Блокируем дальнейшие клики
+            options.forEach(opt => opt.onclick = null); 
+
+            // Показываем правильный/неправильный ответ
+            options.forEach((opt, index) => {
+                opt.classList.remove('selected');
+                if (index === selectedIndex) {
+                    opt.classList.add('selected');
+                }
+                
+                if (index === currentShuffledData.newCorrectIndex) {
+                    opt.classList.add('correct');
+                } 
+                else if (index === selectedIndex) { // selectedIndex - это ответ пользователя
+                    opt.classList.add('incorrect');
+                }
+            });
+            
+            // Показываем объяснение
+            const explanationDiv = quizContainer.querySelector('.explanation');
+            if (explanationDiv) {
+                explanationDiv.style.display = 'block';
+            }
+
+            updateStats();
+        }
+
+        // Orqaga qaytish
+        function goToPrevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        // Keyingi savolga o'tish
+        function goToNextQuestion() {
+            if (currentQuestionIndex < selectedQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            }
+        }
+        
+        // Statistikani yangilash
+        function updateStats() {
+            correctCount = 0;
+            incorrectCount = 0;
+            let answeredCount = 0;
+            
+            for (let i = 0; i < selectedQuestions.length; i++) {
+                if (userAnswers[i] !== null) {
+                    answeredCount++;
+                    const correctIndex = shuffledOptionsMap[i].newCorrectIndex;
+                    if (userAnswers[i] === correctIndex) {
+                        correctCount++;
+                    } else {
+                        incorrectCount++;
+                    }
+                }
+            }
+            
+            correctAnswersElement.textContent = correctCount;
+            incorrectAnswersElement.textContent = incorrectCount;
+            unansweredElement.textContent = selectedQuestions.length - answeredCount;
+        }
+
+        // Testni yakunlash
+        function submitTest() {
+            quizContainer.style.display = 'none';
+            resultContainer.style.display = 'block';
+            
+            const totalQuestions = selectedQuestions.length;
+            updateStats(); 
+            
+            const percentage = (correctCount / totalQuestions) * 100;
+            let grade;
+
+            // Логика оценки (baho)
+            if (percentage >= 90) {
+                grade = "A'lo (5)";
+            } else if (percentage >= 80) {
+                grade = "Yaxshi (4)";
+            } else if (percentage >= 70) {
+                grade = "Qoniqarli (3)";
+            } else {
+                grade = "Qoniqarsiz (2)";
+            }
+            
+            finalScoreElement.textContent = `${correctCount}/${totalQuestions}`;
+            progressBarElement.style.width = `${percentage.toFixed(0)}%`;
+            gradeElement.textContent = `Baho: ${grade}`;
+        }
+        
+        // Yangi test boshlash (Сброс)
+        newTestBtn.addEventListener('click', function() {
+            setupTest();
+        });
+        
+        // Test rejimini o'zgartirish: To'liq (150)
+        fullTestBtn.addEventListener('click', function() {
+            testMode = 'full';
+            setActiveButton(fullTestBtn);
+            setupTest();
+        });
+        
+        // Test rejimini o'zgartirish: O'rtacha (50)
+        halfTestBtn.addEventListener('click', function() {
+            testMode = 'half';
+            setActiveButton(halfTestBtn);
+            setupTest();
+        });
+
+        // Test rejimini o'zgartirish: Qisqa (25)
+        shortTestBtn.addEventListener('click', function() {
+            testMode = 'short';
+            setActiveButton(shortTestBtn);
+            setupTest();
+        });
+
+        // Активная кнопка
+        function setActiveButton(activeButton) {
+            [fullTestBtn, halfTestBtn, shortTestBtn].forEach(btn => {
+                btn.classList.remove('active');
+            });
+            activeButton.classList.add('active');
+        }
+        
+        // Tasodifiy savollarni tanlash
+        function getRandomQuestions(questions, count) {
+            const actualCount = Math.min(count, questions.length); 
+            const shuffled = [...questions].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, actualCount);
+        }
+        
+        // Dasturni ishga tushirish
+        setTimeout(init, 500);
+    </script>
+</body>
+</html>
